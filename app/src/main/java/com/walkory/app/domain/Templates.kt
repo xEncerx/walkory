@@ -3,7 +3,7 @@ package com.walkory.app.domain
 /** Built-in text is resolved for the chosen locale before instantiation; copies are user-owned text. */
 sealed interface TemplateOrigin {
     data object Custom : TemplateOrigin
-    data class BuiltIn(val catalogKey: String, val role: InspectionRole, val roomType: RoomType) : TemplateOrigin
+    data class BuiltIn(val catalogKey: String, val roomType: RoomType) : TemplateOrigin
 }
 
 /** List position is check order. Templates deliberately cannot contain results or media. */

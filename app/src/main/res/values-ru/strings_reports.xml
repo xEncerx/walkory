@@ -20,8 +20,8 @@
     <string name="reports_address">Адрес: %1$s</string>
     <string name="reports_date">Дата осмотра: %1$s</string>
     <string name="reports_inspector">Проверяющий: %1$s</string>
-    <string name="reports_tenant">Роль: арендатор при заселении</string>
-    <string name="reports_landlord">Роль: арендодатель после выезда</string>
+    <string name="reports_tenant">Роль: арендатор</string>
+    <string name="reports_landlord">Роль: арендодатель</string>
     <string name="reports_in_progress">Статус: в процессе</string>
     <string name="reports_completed">Статус: завершён</string>
     <string name="reports_summary">Сводка</string>

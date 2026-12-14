@@ -64,8 +64,7 @@ internal fun AddResultRoomDialog(inspection: Inspection, templates: InspectionCr
     var typeMenu by remember { mutableStateOf(false) }
     var templateMenu by remember { mutableStateOf(false) }
     var validation by rememberSaveable { mutableStateOf(false) }
-    val available = templates.templates.filter { (it.origin as? TemplateOrigin.BuiltIn)?.role?.let { role -> role == inspection.details.role } != false }
-        .sortedBy { (it.origin as? TemplateOrigin.BuiltIn)?.roomType != type }
+    val available = templates.templates.sortedBy { (it.origin as? TemplateOrigin.BuiltIn)?.roomType != type }
     val template = available.find { it.id.value == selected }
     AlertDialog(modifier = Modifier.dismissKeyboardOnOutsideTap(), onDismissRequest = onDismiss, title = { Text(stringResource(R.string.inspections_add_room)) }, text = {
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(WalkorySpacing.medium)) {

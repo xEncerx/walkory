@@ -179,7 +179,6 @@ internal class ITextReportEngine(
                                 onProgress(ReportProgress.Rendering(completed, progress.totalChecks))
                             }
                         }
-                        paragraph(text(R.string.reports_attribution), 9f)
                         onProgress(ReportProgress.Finalizing)
                         coroutine.ensureActive()
                         return pdf.numberOfPages

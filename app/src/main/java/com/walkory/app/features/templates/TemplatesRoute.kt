@@ -47,7 +47,6 @@ internal fun rememberTemplatesViewModel(repository: TemplateRepository): Templat
 internal class TemplatesNavigationState(
     val backStack: NavBackStack<NavKey>,
     val filter: MutableState<TemplateFilter>,
-    val roles: MutableState<List<InspectionRole>>,
     val deleteId: MutableState<String?>,
     val returningToCatalog: MutableState<Boolean>,
     val query: MutableState<String>,
@@ -72,11 +71,10 @@ internal class TemplatesNavigationState(
 internal fun rememberTemplatesNavigation(): TemplatesNavigationState {
     val stack = rememberNavBackStack(TemplateCatalogRoute)
     val filter = rememberSaveable { mutableStateOf(TemplateFilter.ALL) }
-    val roles = rememberSaveable { mutableStateOf(InspectionRole.entries.toList()) }
     val deletion = rememberSaveable { mutableStateOf<String?>(null) }
     val returning = rememberSaveable { mutableStateOf(false) }
     val query = rememberSaveable { mutableStateOf("") }
-    return remember(stack, filter, roles, deletion, returning, query) { TemplatesNavigationState(stack, filter, roles, deletion, returning, query) }
+    return remember(stack, filter, deletion, returning, query) { TemplatesNavigationState(stack, filter, deletion, returning, query) }
 }
 
 @Composable
@@ -86,7 +84,6 @@ internal fun TemplatesWorkspace(model: TemplatesViewModel, expanded: Boolean, na
     LaunchedEffect(locale) { model.setLanguage(if (locale.language == "ru") AppLanguage.RUSSIAN else AppLanguage.ENGLISH) }
     val backStack = navigation.backStack
     var filter by navigation.filter
-    var roles by navigation.roles
     var deleteId by navigation.deleteId
     val current = backStack.last()
     val back: () -> Unit = {
@@ -131,9 +128,6 @@ internal fun TemplatesWorkspace(model: TemplatesViewModel, expanded: Boolean, na
         is TemplateDetailRoute -> state.templates.find { it.id.value == current.id }?.name ?: stringResource(R.string.templates_title)
         else -> stringResource(R.string.templates_title)
     }
-    val toggleRole: (InspectionRole) -> Unit = { role ->
-        roles = if (role in roles) roles - role else roles + role
-    }
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = { WalkoryTopAppBar(title, if (backStack.size > 1) back else null) },
@@ -161,11 +155,11 @@ internal fun TemplatesWorkspace(model: TemplatesViewModel, expanded: Boolean, na
             predictivePopTransitionSpec = { EnterTransition.None togetherWith ExitTransition.None },
             entryProvider = entryProvider<NavKey> {
                 entry<TemplateCatalogRoute> {
-                    TemplatesBrowser(state, null, expanded, filter, roles, { filter = it }, toggleRole, select, edit, createCopy,
+                    TemplatesBrowser(state, null, expanded, filter, { filter = it }, select, edit, createCopy,
                         { deleteId = it.id.value }, model::retry, navigation.query.value, { navigation.query.value = it })
                 }
                 entry<TemplateDetailRoute> { route ->
-                    TemplatesBrowser(state, route.id, expanded, filter, roles, { filter = it }, toggleRole, select, edit, createCopy,
+                    TemplatesBrowser(state, route.id, expanded, filter, { filter = it }, select, edit, createCopy,
                         { deleteId = it.id.value }, model::retry, navigation.query.value, { navigation.query.value = it })
                 }
                 entry<TemplateEditorRoute> { route ->

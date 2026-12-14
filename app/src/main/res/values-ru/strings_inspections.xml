@@ -3,13 +3,13 @@
     <string name="inspections_title">Осмотры</string>
     <string name="inspections_empty_title">Здесь будут ваши осмотры</string>
     <string name="inspections_empty_body">Состояние арендованной квартиры в одном месте. Записей об осмотрах пока нет.</string>
-    <string name="inspections_tenant">Арендатор при заселении</string>
-    <string name="inspections_landlord">Арендодатель после выезда</string>
+    <string name="inspections_tenant">Арендатор</string>
+    <string name="inspections_landlord">Арендодатель</string>
     <string name="inspections_in_progress">В процессе</string>
     <string name="inspections_completed">Завершён</string>
     <string name="inspections_new">Новый осмотр</string>
     <string name="inspections_role_title">Роль в осмотре</string>
-    <string name="inspections_role_body">Выберите роль только для этого осмотра. От неё зависят рекомендуемые списки проверок.</string>
+    <string name="inspections_role_body">Укажите, от чьего лица проводится осмотр. Роль будет указана в отчёте и поможет фильтровать историю.</string>
     <string name="inspections_next_details">Далее: сведения</string>
     <string name="inspections_details_title">Данные осмотра</string>
     <string name="inspections_name">Название *</string>
@@ -38,7 +38,7 @@
     <string name="inspections_empty_checks">Пустой список. Проверки можно добавить вручную.</string>
     <string name="inspections_choose_macro">Выбрать один макрос или пустой список</string>
     <string name="inspections_macro_title">Макрос помещения</string>
-    <string name="inspections_macro_body">Выберите один макрос. Сначала показаны подходящие типы помещений; собственные макросы доступны для обеих ролей.</string>
+    <string name="inspections_macro_body">Выберите один макрос. Сначала показаны подходящие типы помещений; все макросы доступны для любого осмотра.</string>
     <string name="inspections_empty_macro">Пустой список</string>
     <string name="inspections_replace_title">Заменить подготовленные проверки?</string>
     <string name="inspections_replace_body">Выбранный макрос или пустой список заменит весь подготовленный список этого помещения, включая ваши правки. Другие помещения и макросы сохранятся.</string>

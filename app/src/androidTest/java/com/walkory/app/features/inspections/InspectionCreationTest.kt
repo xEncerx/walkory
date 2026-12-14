@@ -102,7 +102,7 @@ class InspectionCreationTest {
         compose.runOnIdle { model.date(LocalDate.of(2030, 2, 28)) }
         click("inspection_details_next")
         click("inspection_rooms_next")
-        compose.onNodeWithText(text(R.string.inspections_room_required)).assertIsDisplayed()
+        compose.onAllNodesWithText(text(R.string.inspections_room_required)).onFirst().assertIsDisplayed()
         fun add(name: String) {
             click("inspection_add_room")
             compose.onNodeWithTag("room_type").performClick()

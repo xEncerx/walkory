@@ -12,37 +12,29 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class TemplateCatalogTest {
-    @Test fun catalogCoversRoomTypesAndRolesWithStableLocalizedIdentitiesAndCompleteKitchenVariants() = runBlocking {
+    @Test fun catalogCoversRoomTypesWithStableLocalizedIdentitiesAndCompleteKitchenVariants() = runBlocking {
         PersistenceFixture().use { fixture ->
             val catalog = ResourceTemplateCatalog(fixture.context)
             val english = catalog.templates(AppLanguage.ENGLISH)
             val russian = catalog.templates(AppLanguage.RUSSIAN)
-            assertEquals(28, english.size)
+            assertEquals(14, english.size)
             assertEquals(english.map { it.id }, russian.map { it.id })
-            assertEquals(28, english.map { it.id }.toSet().size)
+            assertEquals(14, english.map { it.id }.toSet().size)
             val expectedCounts = mapOf(RoomType.KITCHEN to listOf(12, 13), RoomType.BEDROOM to listOf(9),
                 RoomType.LIVING_ROOM to listOf(10), RoomType.COMBINED_BATHROOM to listOf(11), RoomType.BATHROOM to listOf(10),
                 RoomType.TOILET to listOf(8), RoomType.ENTRANCE_HALL to listOf(9), RoomType.BALCONY to listOf(7),
                 RoomType.WALK_IN_WARDROBE to listOf(7), RoomType.STORAGE_ROOM to listOf(6), RoomType.STUDY to listOf(9),
                 RoomType.LAUNDRY_UTILITY_ROOM to listOf(9), RoomType.DINING_ROOM to listOf(8))
-            for (localized in listOf(english, russian)) for (role in InspectionRole.entries) {
-                val selected = localized.filter { (it.origin as TemplateOrigin.BuiltIn).role == role }
-                assertEquals(RoomType.entries.toSet() - RoomType.CUSTOM, selected.map { (it.origin as TemplateOrigin.BuiltIn).roomType }.toSet())
-                for ((type, counts) in expectedCounts) assertEquals(counts, selected.filter { (it.origin as TemplateOrigin.BuiltIn).roomType == type }.map { it.checks.size })
-                val kitchens = selected.filter { (it.origin as TemplateOrigin.BuiltIn).roomType == RoomType.KITCHEN }
+            for (localized in listOf(english, russian)) {
+                assertEquals(RoomType.entries.toSet() - RoomType.CUSTOM, localized.map { (it.origin as TemplateOrigin.BuiltIn).roomType }.toSet())
+                for ((type, counts) in expectedCounts) assertEquals(counts, localized.filter { (it.origin as TemplateOrigin.BuiltIn).roomType == type }.map { it.checks.size })
+                val kitchens = localized.filter { (it.origin as TemplateOrigin.BuiltIn).roomType == RoomType.KITCHEN }
                 assertEquals(kitchens[0].checks, kitchens[1].checks.dropLast(1))
                 assertNotEquals(kitchens[0].id, kitchens[1].id)
             }
             for ((en, ru) in english.zip(russian)) {
                 assertNotEquals(en.name, ru.name)
                 assertNotEquals(en.checks, ru.checks)
-            }
-            for (room in expectedCounts.keys) {
-                val variants = english.filter { (it.origin as TemplateOrigin.BuiltIn).roomType == room }
-                val tenant = variants.first { (it.origin as TemplateOrigin.BuiltIn).role == InspectionRole.TENANT }
-                val landlord = variants.first { (it.origin as TemplateOrigin.BuiltIn).role == InspectionRole.LANDLORD }
-                assertEquals(tenant.checks.map { it.title }, landlord.checks.map { it.title })
-                assertNotEquals(tenant.checks.map { it.guidance }, landlord.checks.map { it.guidance })
             }
             assertEquals(emptyList<Inspection>(), fixture.inspections.observeAll().first().accepted())
             assertEquals(emptyList<ChecklistTemplate>(), fixture.templates.readAll())

@@ -25,7 +25,7 @@ fun reportFingerprint(inspection: Inspection, localeTag: String, quality: PdfPho
             output.writeInt(values.size)
             for (photo in values) { field(photo.fileId.value); field(photo.caption) }
         }
-        field("walkory-report-2")
+        field("walkory-report-3")
         field(localeTag); field(quality.name)
         field(inspection.details.name); field(inspection.details.property.address)
         field(inspection.details.date.toString()); field(inspection.details.role.name)

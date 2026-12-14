@@ -91,7 +91,7 @@ class RoomRepositoriesTest {
             fixture.reopen()
             assertEquals(inspection, fixture.inspections.read(inspection.id))
             assertTrue(fixture.templates.readAll().isEmpty())
-            assertEquals(DomainResult.Failure(DomainError.ReadOnlyTemplate), fixture.templates.saveCustom(template.copy(origin = TemplateOrigin.BuiltIn("bedroom.tenant", InspectionRole.TENANT, RoomType.BEDROOM))))
+            assertEquals(DomainResult.Failure(DomainError.ReadOnlyTemplate), fixture.templates.saveCustom(template.copy(origin = TemplateOrigin.BuiltIn("bedroom", RoomType.BEDROOM))))
         }
     }
 

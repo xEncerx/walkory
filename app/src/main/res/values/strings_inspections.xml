@@ -3,13 +3,13 @@
     <string name="inspections_title">Inspections</string>
     <string name="inspections_empty_title">Your inspections belong here</string>
     <string name="inspections_empty_body">Keep the condition of a rental property in one place. No inspection records yet.</string>
-    <string name="inspections_tenant">Tenant at move-in</string>
-    <string name="inspections_landlord">Landlord after move-out</string>
+    <string name="inspections_tenant">Tenant</string>
+    <string name="inspections_landlord">Landlord</string>
     <string name="inspections_in_progress">In progress</string>
     <string name="inspections_completed">Completed</string>
     <string name="inspections_new">New inspection</string>
     <string name="inspections_role_title">Inspection role</string>
-    <string name="inspections_role_body">Choose your role for this inspection only. It determines the recommended checklists.</string>
+    <string name="inspections_role_body">Choose whose perspective this inspection records. The role appears in reports and helps filter history.</string>
     <string name="inspections_next_details">Next: details</string>
     <string name="inspections_details_title">Inspection details</string>
     <string name="inspections_name">Name *</string>
@@ -38,7 +38,7 @@
     <string name="inspections_empty_checks">Empty list. You can add checks yourself.</string>
     <string name="inspections_choose_macro">Choose one template or an empty list</string>
     <string name="inspections_macro_title">Room template</string>
-    <string name="inspections_macro_body">Choose one template. Matching room types are shown first; custom templates are available for either role.</string>
+    <string name="inspections_macro_body">Choose one template. Matching room types are shown first; every template is available for any inspection.</string>
     <string name="inspections_empty_macro">Empty list</string>
     <string name="inspections_replace_title">Replace prepared checks?</string>
     <string name="inspections_replace_body">The selected template or empty list replaces this room’s entire prepared list, including your edits. Other rooms and templates are kept.</string>

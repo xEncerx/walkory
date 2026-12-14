@@ -25,7 +25,7 @@ internal enum class TemplateFilter { ALL, OWN, BUILT_IN }
 @Composable
 internal fun TemplatesBrowser(
     state: TemplatesState, selectedId: String?, expanded: Boolean,
-    filter: TemplateFilter, roles: List<InspectionRole>, onFilter: (TemplateFilter) -> Unit, onRole: (InspectionRole) -> Unit,
+    filter: TemplateFilter, onFilter: (TemplateFilter) -> Unit,
     onSelect: (String) -> Unit, onEdit: (ChecklistTemplate) -> Unit, onCopy: (ChecklistTemplate) -> Unit,
     onDelete: (ChecklistTemplate) -> Unit, onRetry: () -> Unit, query: String, onQuery: (String) -> Unit,
 ) {
@@ -52,7 +52,6 @@ internal fun TemplatesBrowser(
                         val visible = state.templates.filter { template ->
                             val builtIn = template.origin as? TemplateOrigin.BuiltIn
                             (filter == TemplateFilter.ALL || (filter == TemplateFilter.OWN) == (builtIn == null)) &&
-                                roles.isNotEmpty() && (builtIn == null || builtIn.role in roles) &&
                                 template.name.contains(query.trim(), ignoreCase = true)
                         }
                         if (visible.isEmpty()) item {
@@ -95,15 +94,6 @@ internal fun TemplatesBrowser(
                         TemplateFilter.OWN -> R.string.templates_own
                         TemplateFilter.BUILT_IN -> R.string.templates_builtin
                     }))
-                }
-            }
-            Text(stringResource(R.string.inspections_filter_role), style = MaterialTheme.typography.titleSmall)
-            InspectionRole.entries.forEach { role ->
-                ListItem(onClick = { onRole(role) },
-                    colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
-                    leadingContent = { Checkbox(role in roles, onCheckedChange = null) },
-                    modifier = Modifier.testTag("templates_role_${role.name}")) {
-                    Text(stringResource(if (role == InspectionRole.TENANT) R.string.inspections_tenant else R.string.inspections_landlord))
                 }
             }
         } }, confirmButton = { TextButton({ filtering = false }) { Text(stringResource(R.string.inspections_room_done)) } },

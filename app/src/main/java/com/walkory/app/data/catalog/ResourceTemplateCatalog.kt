@@ -17,17 +17,14 @@ internal class ResourceTemplateCatalog(private val context: Context) {
             AppLanguage.SYSTEM -> Unit
         }
         val resources = context.createConfigurationContext(configuration).resources
-        return rooms.flatMap { room -> InspectionRole.entries.map { role ->
-            val key = room.key + "." + role.name.lowercase(Locale.ROOT)
-            val roleTitle = if (role == InspectionRole.TENANT) R.string.catalog_tenant else R.string.catalog_landlord
-            val guidance = if (role == InspectionRole.TENANT) R.string.catalog_tenant_guidance else R.string.catalog_landlord_guidance
+        return rooms.map { room ->
             ChecklistTemplate(
-                TemplateId("builtin:" + key),
-                resources.getString(R.string.catalog_name, resources.getString(room.title), resources.getString(roleTitle)),
-                TemplateOrigin.BuiltIn(key, role, room.type),
-                room.checks.map { (title, detail) -> TemplateCheck(resources.getString(title), resources.getString(guidance, resources.getString(detail))) },
+                TemplateId("builtin:" + room.key),
+                resources.getString(room.title),
+                TemplateOrigin.BuiltIn(room.key, room.type),
+                room.checks.map { (title, detail) -> TemplateCheck(resources.getString(title), resources.getString(detail)) },
             )
-        } }
+        }
     }
 
     private data class Room(val key: String, val type: RoomType, val title: Int, val checks: List<Pair<Int, Int>>)

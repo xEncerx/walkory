@@ -108,10 +108,9 @@ internal fun RoomMacroForm(state: InspectionCreationState, roomId: String, onRet
             state.loadingTemplates -> item { WalkoryLoading() }
             state.templateError -> item { WalkoryError(onRetry) }
             else -> {
-                val available = state.templates.filter { template ->
-                    val origin = template.origin as? TemplateOrigin.BuiltIn
-                    origin == null || origin.role == draft.role
-                }.sortedBy { template -> (template.origin as? TemplateOrigin.BuiltIn)?.roomType != room.type }
+                val available = state.templates.sortedBy { template ->
+                    (template.origin as? TemplateOrigin.BuiltIn)?.roomType != room.type
+                }
                 items(available, key = { it.id.value }) { template ->
                     WalkoryRecordRow(template.name, pluralStringResource(R.plurals.inspections_checks, template.checks.size, template.checks.size),
                         false, { select(template) }, Modifier.testTag("room_macro_${template.id.value}"))

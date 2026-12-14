@@ -99,7 +99,7 @@ class TemplateEditorTest {
         compose.onNodeWithTag("templates_delete").performClick()
         compose.onAllNodesWithText(text(R.string.templates_delete)).onLast().performClick()
         compose.onNodeWithTag("templates_catalog").assertIsDisplayed()
-        compose.onNodeWithText(text(R.string.templates_empty_title)).assertIsDisplayed()
+        compose.onNodeWithText(text(R.string.templates_no_matches)).assertIsDisplayed()
         runBlocking { assertEquals(emptyList<ChecklistTemplate>(), fixture.templates.readAll()) }
     }
 
@@ -107,7 +107,8 @@ class TemplateEditorTest {
         start()
         val restoration = StateRestorationTester(compose)
         restoration.setContent { WalkoryTheme { TemplatesWorkspace(model, false) } }
-        val source = ResourceTemplateCatalog(fixture.context).templates(AppLanguage.ENGLISH).first()
+        val language = if (fixture.context.resources.configuration.locales[0].language == "ru") AppLanguage.RUSSIAN else AppLanguage.ENGLISH
+        val source = ResourceTemplateCatalog(fixture.context).templates(language).first()
         compose.onNodeWithTag("template_${source.id.value}").performClick()
         compose.onNodeWithTag("templates_edit").assertDoesNotExist()
         compose.onNodeWithTag("templates_delete").assertDoesNotExist()
@@ -171,38 +172,5 @@ class TemplateEditorTest {
         compose.onNodeWithTag("nav_TEMPLATES").performClick()
         compose.onNodeWithTag("templates_catalog").assertIsDisplayed()
         compose.onNodeWithTag("template_detail").assertDoesNotExist()
-    }
-
-    @Test fun roleFiltersAllowIndependentSelectionAndRestoreBothSelections() {
-        val catalog = ResourceTemplateCatalog(fixture.context).templates(AppLanguage.ENGLISH)
-        val tenant = catalog.first { (it.origin as TemplateOrigin.BuiltIn).role == InspectionRole.TENANT }
-        val landlord = catalog.first { (it.origin as TemplateOrigin.BuiltIn).role == InspectionRole.LANDLORD }
-        val restoration = StateRestorationTester(compose)
-        restoration.setContent {
-            var roles by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(emptyList<InspectionRole>()) }
-            WalkoryTheme {
-                TemplatesBrowser(TemplatesState(loading = false, templates = listOf(tenant, landlord)), null, false,
-                    TemplateFilter.ALL, roles, {}, { role -> roles = if (role in roles) roles - role else roles + role },
-                    {}, {}, {}, {}, {}, "", {})
-            }
-        }
-        fun toggle(role: String) {
-            compose.onNodeWithTag("templates_filters").performClick()
-            compose.onNodeWithTag("templates_role_$role").performClick()
-            compose.onNodeWithText(text(R.string.inspections_room_done)).performClick()
-        }
-        toggle("TENANT")
-        compose.onNodeWithTag("template_${tenant.id.value}").assertIsDisplayed()
-        compose.onNodeWithTag("template_${landlord.id.value}").assertDoesNotExist()
-        toggle("LANDLORD")
-        restoration.emulateSavedInstanceStateRestore()
-        compose.onNodeWithTag("template_${tenant.id.value}").assertIsDisplayed()
-        compose.onNodeWithTag("template_${landlord.id.value}").assertIsDisplayed()
-        toggle("TENANT")
-        compose.onNodeWithTag("template_${tenant.id.value}").assertDoesNotExist()
-        compose.onNodeWithTag("template_${landlord.id.value}").assertIsDisplayed()
-        toggle("LANDLORD")
-        compose.onNodeWithTag("template_${tenant.id.value}").assertDoesNotExist()
-        compose.onNodeWithTag("template_${landlord.id.value}").assertDoesNotExist()
     }
 }

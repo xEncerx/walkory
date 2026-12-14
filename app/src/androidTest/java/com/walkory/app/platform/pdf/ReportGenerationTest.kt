@@ -72,10 +72,10 @@ class ReportGenerationTest {
             assertTrue(pdf.numberOfPages > 1)
             val all = clean(text(file))
             listOf("Отчёт об осмотре недвижимости", "Осмотр: Authored title — Осмотр", "Sample Street 21 — Квартира", "3 февраля 2026",
-                "Sample Inspector", "арендатор при заселении", "Статус: в процессе", "Проверено: 4 / 5", "Не проверено: 1",
+                "Sample Inspector", "Роль: арендатор", "Статус: в процессе", "Проверено: 4 / 5", "Не проверено: 1",
                 "Пунктов с замечаниями: 2", "Отдельных замечаний: 2", "Surface guidance", "Normal comment", "Normal evidence — исправное состояние",
                 "не проверено", "в порядке", "не применимо", "есть замечание", "Individual scratch — отдельная царапина", "Second separate issue",
-                "BEGINWORD", "ENDWORD", "Отдельные замечания не добавлены.", "Second empty room", "нет пунктов проверки", "SIL Open Font License 1.1").forEach {
+                "BEGINWORD", "ENDWORD", "Отдельные замечания не добавлены.", "Second empty room", "нет пунктов проверки").forEach {
                 assertTrue("Missing content: $it", all.contains(clean(it)))
             }
             inspection.rooms[0].checks.forEach { assertTrue(all.contains(clean(it.title))) }
@@ -177,7 +177,7 @@ class ReportGenerationTest {
         fixture.inspections.create(inspection).accepted()
         val generated = fixture.reports.generate(report(inspection.id)).accepted()
         val all = text(fixture.reportFiles.report(generated.fileId))
-        listOf("landlord after move-out", "Status: completed", "Checked: 0 / 0", "No rooms recorded.").forEach { assertTrue(all.contains(it)) }
+        listOf("Role: landlord", "Status: completed", "Checked: 0 / 0", "No rooms recorded.").forEach { assertTrue(all.contains(it)) }
         assertFalse(all.contains("Inspector:"))
         val abandoned = File(fixture.directory, "staging/${LocalFileId.new().value}").apply { mkdirs() }
         File(abandoned, "photo").writeText("abandoned owned copy")

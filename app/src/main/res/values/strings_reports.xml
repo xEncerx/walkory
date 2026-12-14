@@ -20,8 +20,8 @@
     <string name="reports_address">Address: %1$s</string>
     <string name="reports_date">Inspection date: %1$s</string>
     <string name="reports_inspector">Inspector: %1$s</string>
-    <string name="reports_tenant">Role: tenant at move-in</string>
-    <string name="reports_landlord">Role: landlord after move-out</string>
+    <string name="reports_tenant">Role: tenant</string>
+    <string name="reports_landlord">Role: landlord</string>
     <string name="reports_in_progress">Status: in progress</string>
     <string name="reports_completed">Status: completed</string>
     <string name="reports_summary">Summary</string>

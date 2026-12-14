@@ -14,7 +14,7 @@ internal object DomainFixtures {
     ).value()
 
     fun template(): ChecklistTemplate = ChecklistTemplate(
-        TemplateId.new(), "Room checklist", TemplateOrigin.BuiltIn("bedroom.tenant", InspectionRole.TENANT, RoomType.BEDROOM),
+        TemplateId.new(), "Room checklist", TemplateOrigin.BuiltIn("bedroom", RoomType.BEDROOM),
         listOf(TemplateCheck("Floor", "Record visible condition"), TemplateCheck("Window", "Check ordinary operation")),
     )
 
